@@ -28,7 +28,7 @@ Euler中已经实现了一些图学习算法，这些算法的详情请见[论�
 
 # License
 
-Euler使用[Apache-2.0](LICENSE)许可
+Euler使用[Apache-2.0](https://github.com/alibaba/euler/blob/master/LICENSE)许可
 
 # 致谢
 
