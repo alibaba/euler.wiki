@@ -26,7 +26,7 @@ ScalableGCN是一种由阿里妈妈提出的在大规模图上加速Mini-batch G
 
 ## 方法
 
-相比起在mini-batch中裁剪和共享采样的方法，我们采取了另一条路径降低GCN的计算量。考虑到邻接顶点的低阶embedding在mini-batch之间被大量的重复引用，我们尝试引入embedding的缓存，在缓存中直接查询邻接顶点（图中红色）的embedding并更新中心顶点（图中红色）的embedding。具体地，对于![](https://latex.codecogs.com/png.latex?\inline&space;\dpi{150}&space;\tiny&space;M​)阶GCN模型，开辟存储空间：![](https://latex.codecogs.com/png.latex?\inline&space;\dpi{150}&space;\tiny&space;\bar{h}^{(1)}), ![](https://latex.codecogs.com/png.latex?\inline&space;\dpi{150}&space;\tiny&space;\bar{h}^{(2)})… ![](https://latex.codecogs.com/png.latex?\inline&space;\dpi{150}&space;\tiny&space;\bar{h}^{(2)})，将mini-batch SGD中各顶点最新的前$M-1​$阶embedding存储起来。同时，我们修改GCN模型为：
+相比起在mini-batch中裁剪和共享采样的方法，我们采取了另一条路径降低GCN的计算量。考虑到邻接顶点的低阶embedding在mini-batch之间被大量的重复引用，我们尝试引入embedding的缓存，在缓存中直接查询邻接顶点（图中红色）的embedding并更新中心顶点（图中红色）的embedding。具体地，对于![](https://latex.codecogs.com/png.latex?\inline&space;\dpi{150}&space;\tiny&space;M​)阶GCN模型，开辟存储空间：![](https://latex.codecogs.com/png.latex?\inline&space;\dpi{150}&space;\tiny&space;\bar{h}^{(1)}), ![](https://latex.codecogs.com/png.latex?\inline&space;\dpi{150}&space;\tiny&space;\bar{h}^{(2)})… ![](https://latex.codecogs.com/png.latex?\inline&space;\dpi{150}&space;\tiny&space;\bar{h}^{(2)})，将mini-batch SGD中各顶点最新的前![](https://latex.codecogs.com/png.latex?\inline&space;M-1​)阶embedding存储起来。同时，我们修改GCN模型为：
 
 ![](https://latex.codecogs.com/png.latex?\dpi{150}&space;\large&space;a_v^{(k)}=AGGREGATE(\{\bar{h}_u^{(k-1)},u\in\mathcal{N}(v)\}))
 
