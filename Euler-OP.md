@@ -48,6 +48,13 @@ tf_euler.sample_edge(
   count, # 0-D int32 tf.Tensor，采样点数
   edge_type # 0-D int32 tf.Tensor，采样点类型（单值）
 ) # 返回 2-D int64 tf.Tensor [count, 2]，采样结果
+
+# 可以根据src_node的type决定采样哪些type的node
+tf_euler.sample_node_with_src(
+  src_nodes, # 1-D int64 tf.Tensor, 用于决定采样哪些type的node，shape：[src_node_count, 1]
+  n, # 0-D int32 tf.Tensor, 每种type采样的数目
+  share_sample # bool类型，默认是False，让每个src_node都采样n个node；如果设置为True，会让同一种type的src_nodes一共只采样n个node
+) # 返回 2-D int64 tf.Tensor，采样结果shape: share_sample=False: [src_node_count, n], share_sample=True: [type_num, n]
 ```
 
 ## 随机游走OP
