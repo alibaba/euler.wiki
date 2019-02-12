@@ -75,6 +75,8 @@
 
 ![](https://latex.codecogs.com/png.latex?\dpi{100}&space;h^{(l)}_{v}=\sigma(W\cdot&space;CONCAT(h^{(l-1)}_{v},&space;h^{(l)}_{N^{l}(v)})))
 
+不同于[1]和[2]，我们提出的启发式layer-wise邻居采样方法在大规模图中有着更低的计算复杂度，在实际应用中有更好的表现。
+
 ## 3.3 阿里妈妈搜索广告检索方案
 ![lasgnn_5](images/lasgnn_5.png)
 基于3.2提出的metapathSAGE模型，我们构建了如上图所示的工业级广告召回架构，整个召回架构以广告的点击状态为标签，面向CTR进行学习，同时利用metapathSAGE学习结构信息，即广告、商品、query之间的相关性。
@@ -112,3 +114,7 @@
 
 ![lasgnn_8](images/lasgnn_8.png)
 
+# 5. 参考文献
+[1] Chen, Jie, et al. “FastGCN: Fast Learning with Graph Convolutional Networks via Importance Sampling.” International Conference on Learning Representations, 2018. 
+
+[2] Huang, Wenbing, et al. “Adaptive Sampling Towards Fast Graph Representation Learning.” Neural Information Processing Systems, 2018, pp. 4563–4572.
