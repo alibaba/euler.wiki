@@ -1,4 +1,4 @@
-[Home](https://github.com/alibaba/euler/wiki)
+[Home](..)
 
 ## Tutorials
 
