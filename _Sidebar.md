@@ -1,39 +1,41 @@
+[Home](https://github.com/alibaba/euler/wiki)
+
 ## Tutorials
 
-[Installation](https://github.com/alibaba/euler/wiki/Installation)
+[Installation](Installation)
 
-[Getting started](https://github.com/alibaba/euler/wiki/Getting-Started)
+[Getting started](Getting-Started)
 
-[Preparing the data](https://github.com/alibaba/euler/wiki/Preparing-Data)
+[Preparing the data](Preparing-Data)
 
-[User manual](https://github.com/alibaba/euler/wiki/User-Manual)
+[User manual](User-Manual)
 
 ## Advanced Usage
 
-[Writing a model](https://github.com/alibaba/euler/wiki/Writing-Model)
+[Writing a model](Writing-Model)
 
-[Distributed training](https://github.com/alibaba/euler/wiki/Distributed-Training)
+[Distributed training](Distributed-Training)
 
 ## Programming Interfaces
 
-[Euler OP (based on TensorFlow)](https://github.com/alibaba/euler/wiki/Euler-OP-En)
+[Euler OP (based on TensorFlow)](Euler-OP-En)
 
-[Euler Model Zoo (based on TensorFlow)](https://github.com/alibaba/euler/wiki/Euler-Model-En)
+[Euler Model Zoo (based on TensorFlow)](Euler-Model-En)
 
-[Euler C++ API](https://github.com/alibaba/euler/wiki/CPP-API)
+[Euler C++ API](CPP-API)
 
 ## Model Introduction
 
-[LsHNE](https://github.com/alibaba/euler/wiki/LsHNE)
+[LsHNE](LsHNE)
 
-[LasGNN](https://github.com/alibaba/euler/wiki/LasGNN)
+[LasGNN](LasGNN)
 
-[ScalableGCN](https://github.com/alibaba/euler/wiki/ScalableGCN)
+[ScalableGCN](ScalableGCN)
 
-[Paper list](https://github.com/alibaba/euler/wiki/paper-list)
+[Paper list](Paper-List)
 
 ## Evaluation
 
-[Effectiveness](https://github.com/alibaba/euler/wiki/Effectiveness)
+[Effectiveness](Effectiveness)
 
-[Efficiency](https://github.com/alibaba/euler/wiki/Efficiency)
+[Efficiency](Efficiency)
