@@ -4,7 +4,7 @@
 
 Graph is a generic data structure with strong expressivity to characterize entities and their relationships in real world. Graph learning algorithms, such as graph neural networks (GNN), have been shown to be tremendously beneficial to many applications in both academia and industry.
 
-Euler is a large-scale distributed graph learning system. It can work with deep learning tools like TensorFlow or X-Deep Learning and support users to train models on very complex heterogeneous graphs with billions of nodes and tens of billions of edges. For a more detailed introduction to the Euler system, please refer to [System Introduction](https://github.com/alibaba/euler/wiki/System_Introduction).
+Euler is a large-scale distributed graph learning system. It can work with deep learning tools like TensorFlow or X-Deep Learning and support users to train models on very complex heterogeneous graphs with billions of nodes and tens of billions of edges. For a more detailed introduction to the Euler system, please refer to [System Introduction](https://github.com/alibaba/euler/wiki/System-Introduction).
 
 # Usage Documents
 In *Tutorials*, we guide users to get started quickly with Euler. Then, in *Advanced Usage*, we show how to write a customized model and how to achieve distributed training.
