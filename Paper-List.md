@@ -1,0 +1,6 @@
+- [Deepwalk: Online learning of social representations](https://arxiv.org/pdf/1403.6652)
+- [node2vec: Scalable feature learning for networks](https://cs.stanford.edu/people/jure/pubs/node2vec-kdd16.pdf)
+- [Line: Large-scale information network embedding](https://arxiv.org/abs/1503.03578)
+- [Semi-supervised classification with graph convolutional networks](https://arxiv.org/abs/1609.02907)
+- [Inductive representation learning on large graphs](https://arxiv.org/abs/1706.02216)
+- [Graph attention networks](https://arxiv.org/abs/1710.10903)
