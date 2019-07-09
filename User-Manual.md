@@ -76,6 +76,8 @@ Import the `embedding.npy` file in modir_dir as a dense feature and build the LR
 
 `tf_euler` uses ParamerServer for distributed training, refer to [Distributed TensorFlow](https://www.tensorflow.org/deploy/distributed). The graph engine will automatically split and share data between workers. Note that the data must be placed on the HDFS in distributed training.
 
+- `--euler_zk_addr`，ZooKeeper service address，required for distributed training.
+- `--euler_zk_path`，ZooKeeper znode path，required for distributed training.
 - `--worker_hosts`,worker list, required for distributed training.
 - `--ps_hosts`,ps list, required for distributed training.
 - `--task_name`, task name, ps or worker, required for distributed training.
