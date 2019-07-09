@@ -78,7 +78,7 @@ print(index.search(embedding[:5], 4))
 
 ## Distributed training
 
-Euler supports distributed model training. Users need to add four parameters to the original training command `--ps_hosts`, `--worker_hosts`, `--job_name`, and `--task_index` to specify the distributed configuration. Note that for distributed training, data must be placed on HDFS. Here is an [example script](https://github.com/alibaba/euler/blob/master/tf_euler/scripts/dist_tf_euler.sh) that starts two ps and two workers on local port 1998--2001 for distributed training.
+Euler supports distributed model training. Users need to add four parameters to the original training command `--ps_hosts`, `--worker_hosts`, `--job_name`, and `--task_index` to specify the distributed configuration. Note that for distributed training, data must be [partitioned](Preparing-Data#data-partition) and placed on HDFS. Here is an [example script](https://github.com/alibaba/euler/blob/master/tf_euler/scripts/dist_tf_euler.sh) that starts two ps and two workers on local port 1998--2001 for distributed training.
 
 ```bash
 bash tf_euler/scripts/dist_tf_euler.sh \
