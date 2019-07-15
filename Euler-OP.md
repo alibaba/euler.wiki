@@ -169,19 +169,19 @@ tf_euler.get_binary_feature(
 ) # 返回 Python列表，成员为 1-D string tf.Tensor [#nodes]
 
 tf_euler.get_edge_dense_feature(
-  edges, # 2-D int64 tf.Tensor [#edges, 2]，边集合
+  edges, # 2-D int64 tf.Tensor [#edges, 3]，边集合
   feature_ids, # Python列表，成员为int，稠密特征列表
   dimensions # Python列表，成员为int，稠密特征维度
 ) # 返回 Python列表，成员为 2-D float tf.Tensor [#edges, dimension]
 
 tf_euler.get_edge_sparse_feature(
-  edges, # 2-D int64 tf.Tensor [#edges, 2]，边集合
+  edges, # 2-D int64 tf.Tensor [#edges, 3]，边集合
   feature_ids, # Python列表，成员为int，稀疏特征列表
   default_value # int，顶点不存在，或该特征为空时填充单值
 ) # 返回 Python列表，成员为 2-D int64 tf.SparseTensor [#edges, max_num_features]
 
 tf_euler.get_edge_binary_feature(
-  edges, # 2-D int64 tf.Tensor [#edges, 2]，边集合
+  edges, # 2-D int64 tf.Tensor [#edges, 3]，边集合
   feature_ids # Python列表，成员为int，二进制特征列表
 ) # 返回 Python列表，成员为 1-D string tf.Tensor [#edges]
 ```
