@@ -169,19 +169,19 @@ tf_euler.get_binary_feature(
 ) # return 1-D string tf.Tensor [#nodes]
 
 tf_euler.get_edge_dense_feature(
-  edges, # 2-D int64 tf.Tensor [#edges, 2], the set of edges
+  edges, # 2-D int64 tf.Tensor [#edges, 3], the set of edges
   feature_ids, # list of int, feature id of each dense feature
   dimensions # list of int, dimension of each dense feature
 ) # return 2-D float tf.Tensor [#edges, dimension]
 
 tf_euler.get_edge_sparse_feature(
-  edges, # 2-D int64 tf.Tensor [#edges, 2], the set of edges
+  edges, # 2-D int64 tf.Tensor [#edges, 3], the set of edges
   feature_ids, # list of int, feature id of each sparse feature
   default_value # list of int, default value used when a node has no values for a feature
 ) # return 2-D int64 tf.SparseTensor [#edges, max_num_features]
 
 tf_euler.get_edge_binary_feature(
-  edges, # 2-D int64 tf.Tensor [#edges, 2], the set of edges
+  edges, # 2-D int64 tf.Tensor [#edges, 3], the set of edges
   feature_ids # list of int, feature id of each binary feature
 ) # return 1-D string tf.Tensor [#edges]
 ```
