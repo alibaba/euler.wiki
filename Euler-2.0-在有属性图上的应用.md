@@ -10,7 +10,7 @@ Euler2.0 提供了相应的api支持在有属性的图上构建相应的表示�
 
 Note:
 
-在章会对相应的一些句子标红或者在代码做注释来显式地区别与其他场景的应用的一些不同处理。与其他场景的联系和区别的详细对比见[这里]()。
+在章会对相应的一些句子加粗或者在代码做注释来显式地区别与其他场景的应用的一些不同处理。与其他场景的联系和区别的详细对比见[这里]()。
 
 # 数据准备
 
@@ -24,61 +24,50 @@ Note:
 
 如下所示，为生成Cora数据对应的JSON文件，其中Meta文件为可选文件，这里不提供Meta文件。完整的代码见[这里](https://github.com/alibaba/euler/blob/master/tf_euler/python/dataset/cora.py)。
 
-通过load_data(convert_dir, 'cora')，加载原始的图数据，在通过convert2json()函数生成相应的JSON文件，其中节点的属性主要为dense属性。
+通过load_data(convert_dir, 'cora')，加载原始的图数据，在通过convert2json()函数生成相应的JSON文件，**其中节点的属性主要为dense属性。**
 
 ```python
 def convert2json(self, convert_dir, out_dir):
-    adj, features, labels, train_mask, val_mask, test_mask = \
-        load_data(convert_dir, 'cora')
+    def add_node(id, type, weight, label, feature):
+        node_buf = {}
+        node_buf["id"] = id
+        node_buf["type"] = type
+        node_buf["weight"] = weight
+        node_buf["features"] = [{}, {}]
+        node_buf['features'][0]['name'] = 'label'
+        node_buf['features'][0]['type'] = 'dense'
+        node_buf['features'][0]['value'] = label.astype(
+                                           float).tolist()
+        node_buf['features'][1]['name'] = 'feature'
+        node_buf['features'][1]['type'] = 'dense'
+        feature = feature.astype(float)
+        feature /= np.sum(feature) + 1e-7
+        node_buf['features'][1]['value'] = feature.tolist()
+        return node_buf
 
-    def get_node_type(node):
-        if val_mask[node]:
-            return 'val'
-        elif test_mask[node]:
-            return 'test'
-        else:
-            return 'train'
+    def add_edge(src, dst, type, weight):
+        edge_buf = {}
+        edge_buf["src"] = src
+        edge_buf["dst"] = dst
+        edge_buf["type"] = type
+        edge_buf["weight"] = weight
+        edge_buf["features"] = []
+        return edge_buf
 
-    def get_edge_type(source, destination):
-        source_is_train = get_node_type(source) == 'train'
-        destination_is_train = get_node_type(destination) == 'train'
-        return 'train' if source_is_train and \
-            destination_is_train else 'train_removed'
+    node_ids, node_type, node_label, node_feature, edge_src, edge_dst, edge_type = \
+        parse_graph_file(convert_dir, self.num_classes, 'cora', self.feature_dim + 2, self.test_start_num)
+
 
     with open(out_dir, 'w') as out, open(self.id_file, 'w') as out_test:
         buf = {}
         buf["nodes"] = []
         buf["edges"] = []
-        for node in tqdm.tqdm(range(adj.shape[0])):
-            node_buf = {}
-            node_buf['id'] = node
-            node_buf['type'] = get_node_type(node)
-            if node_buf['type'] == 'test':
-                out_test.write(str(node) + '\n')
-            node_buf['weight'] = 1
-            
-            #节点的属性主要为dense属性
-            node_buf['features'] = [{}, {}]
-            node_buf['features'][0]['name'] = 'label'
-            node_buf['features'][0]['type'] = 'dense'
-            node_buf['features'][0]['value'] = labels[node].astype(
-                                               float).tolist()
-            node_buf['features'][1]['name'] = 'feature'
-            node_buf['features'][1]['type'] = 'dense'
-            feature = np.asarray(features[node].todense())[0]
-            feature /= np.sum(feature) + 1e-7
-            node_buf['features'][1]['value'] = feature.tolist()
-            buf['nodes'].append(node_buf)
-            
-            for dst_id in adj[node].indices:
-                ebuf = {
-                        "src": node,
-                        "dst": int(dst_id),
-                        "type": get_edge_type(node, dst_id),
-                        "weight": 1,
-                        "features": []
-                        }
-                buf["edges"].append(ebuf)
+        for one_node, one_type, one_label, one_feature in zip(node_ids, node_type, node_label, node_feature):
+            buf["nodes"].append(add_node(one_node, one_type, 1, one_label, one_feature))
+            if one_type == "test":
+                out_test.write(str(one_node) + "\n")
+        for one_src, one_dst, one_type in zip(edge_src, edge_dst, edge_type):
+            buf["edges"].append(add_edge(one_src, one_dst, one_type, 1))
         out.write(json.dumps(buf))
 ```
 
@@ -215,7 +204,7 @@ class BaseGNNNet(object):
 
 ### 继承BaseGNNNet，实现GNN Encoder
 
-在实现自己的GraphEncoder的时候，用户需要继承这个BaseGNNNet类，并实现to_x函数来表示每一个节点H0层embedding的构建过程，这里H0层node的embedding为输入feature参数中的dense feature。
+在实现自己的GraphEncoder的时候，用户需要继承这个BaseGNNNet类，并实现to_x函数来表示每一个节点H0层embedding的构建过程，**这里H0层node的embedding为输入feature参数中的dense feature。**
 
 ```python
 class GNN(BaseGNNNet):
