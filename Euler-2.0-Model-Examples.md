@@ -1,63 +1,63 @@
 ## 图神经网络
 
-adaptivegcn
+[adaptivegcn](https://github.com/alibaba/euler/tree/master/examples/adaptivegcn)
 
-agnn
+[agnn](https://github.com/alibaba/euler/tree/master/examples/agnn)
 
-appnp
+[appnp](https://github.com/alibaba/euler/tree/master/examples/appnp)
 
-arma
+[arma](https://github.com/alibaba/euler/tree/master/examples/arma)
 
-dna
+[dna](https://github.com/alibaba/euler/tree/master/examples/dna)
 
-fastgcn
+[fastgcn](https://github.com/alibaba/euler/tree/master/examples/fastgcn)
 
-gat
+[gat](https://github.com/alibaba/euler/tree/master/examples/gat)
 
-gcn
+[gcn](https://github.com/alibaba/euler/tree/master/examples/gcn)
 
-gin
+[gin](https://github.com/alibaba/euler/tree/master/examples/gin)
 
-graphgcn
+[graphgcn](https://github.com/alibaba/euler/tree/master/examples/graphgcn)
 
-graphsage
+[graphsage](https://github.com/alibaba/euler/tree/master/examples/graphsage)
 
-lgcn
+[lgcn](https://github.com/alibaba/euler/tree/master/examples/lgcn)
 
-rgcn
+[rgcn](https://github.com/alibaba/euler/tree/master/examples/rgcn)
 
-sgcn
+[sgcn](https://github.com/alibaba/euler/tree/master/examples/sgcn)
 
-tagcn
+[tagcn](https://github.com/alibaba/euler/tree/master/examples/tagcn)
 
 ## 图表征学习
 
-deepwalk
+[deepwalk](https://github.com/alibaba/euler/tree/master/examples/deepwalk)
 
-dgi
+[dgi](https://github.com/alibaba/euler/tree/master/examples/dgi)
 
-geniepath
+[geniepath](https://github.com/alibaba/euler/tree/master/examples/geniepath)
 
-line
+[line](https://github.com/alibaba/euler/tree/master/examples/line)
 
 ## 图分类
 
-gated_graph
+[gated_graph](https://github.com/alibaba/euler/tree/master/examples/gated_graph)
 
-set2set
+[set2set](https://github.com/alibaba/euler/tree/master/examples/set2set)
 
 ## 知识图谱
 
-TransE
+[TransE](https://github.com/alibaba/euler/tree/master/examples/TransX)
 
-TransH
+[TransH](https://github.com/alibaba/euler/tree/master/examples/TransX)
 
-TransR
+[TransR](https://github.com/alibaba/euler/tree/master/examples/TransX)
 
-TransD
+[TransD](https://github.com/alibaba/euler/tree/master/examples/TransX)
 
-DistMult
+[DistMult](https://github.com/alibaba/euler/tree/master/examples/distmult)
 
 ## 其他
 
-gae
+[gae](https://github.com/alibaba/euler/tree/master/examples/gae)
