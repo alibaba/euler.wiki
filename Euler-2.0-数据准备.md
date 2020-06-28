@@ -5,10 +5,10 @@
 Euler支持带权异构属性图。在Euler中，一张图的基本元素是顶点（node）和边（edge）。其中顶点和边都具有类型（type）和权重（weight）。边是有向的，一条边由：起点、终点、类型三者标识，即相同的两点之间可以同时具有多条不同类型的边。
 
 同时，顶点和边都可以拥有属性（feature），Euler将属性分为三种：float、uint64、binary。在算法包中，这三类属性会分别被识别为稠密特征、稀疏特征，和二进制特征。下面是一个简单的例子：
-![image](images-2.0/data-prepare-1.png)
+![image](https://github.com/alibaba/euler/blob/master/doc/data-prepare-1.png)
 
 Euler中的顶点以`uint64`标识，顶点类型、边类型，以及点边上的三种属性均采用字符串描述。对于例子中的图，我们需要将点边归类编号，得到一张Euler可以识别的图：
-![image](images-2.0/data-prepare-2.png)
+![image](https://github.com/alibaba/euler/blob/master/doc/data-prepare-2.png)
 
 
 ## 图数据格式
