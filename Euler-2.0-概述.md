@@ -21,7 +21,7 @@ Euler-2.0是大规模分布式的图学习框架，配合TensorFlow或者阿里�
 
 ## 系统介绍
 
-![image](images-2.0/overview-1.png)
+![image](https://github.com/alibaba/euler/blob/master/doc/overview-1.png)
 
 
 ### 分布式图引擎
@@ -46,5 +46,5 @@ Euler-2.0对GNN类的算法模型进行了Message Passing建模范式的抽象�
 
 为了用户更加方便的使用Euler来进行图表征学习方面的研究与应用，我们实现了超过30种的图神经网络模型，涵盖了图表征学习，图神经网络，图分类算法，知识图谱等多种图相关领域。我们实现这些算法一方面是检验Euler框架的易用性与扩展性的能力，一方面也是作为应用的例子，使用户更容易理解如何使用Euler来开发新的算法。用户可以直接使用这些算法来赋能给实际的业务，也可以基于这些基础的算法模型进一步创新。我们仔细对实现的这些算法进行了测试和效果调优，保证了算法运行效率，并且算法效果与原论文对齐。
 
-![image](images-2.0/overview-2.png)
+![image](https://github.com/alibaba/euler/blob/master/doc/overview-2.png)
 
