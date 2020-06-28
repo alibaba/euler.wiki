@@ -6,7 +6,7 @@ Euler2.0对GNN类的算法模型进行了Message Passing范式的抽象，将一
 
 在Euler2.0中，为了提高分布式并行计算能力，Message Passing接口会对训练的全图做子图抽样，得到一个有汇聚方向的二部图。然后在这个二部图上进行消息传递过程，得到汇聚目标节点的新的表示。汇聚目标节点新的表示会经过可选的模块，完成一个GNN类算法的计算。Message Passing范式下的计算流程如下图所示。
 
-![image](images-2.0/messagepassing-1.png)
+![image](https://github.com/alibaba/euler/blob/master/doc/messagepassing-1.png)
 
 ## Dataflow 子图抽样
 
@@ -70,13 +70,13 @@ class GCNDataFlow(UniqueDataFlow):
 ## Convolution 图卷积
 
 Message Passing中的图卷积模块定义了信息在二部图上的消息传递汇聚方式。convolution函数在Message Passing范式下的过程和公式如下所示：
-![image](images-2.0/messagepassing-2.png)
+![image](https://github.com/alibaba/euler/blob/master/doc/messagepassing-2.png)
 
 该公式由三部分组成：
 
-- 消息传递函数![img](images-2.0/message-algo-1.svg)：表示源节点与目标节点所含有消息在连接边的传递过程
-- 消息汇聚函数![img](images-2.0/message-algo-2.svg)：表示目标节点如何处理汇聚所有源节点传递过来的消息
-- 消息更新函数![img](images-2.0/message-algo-3.svg)：表示目标节点如何更新自己所含有的消息
+- 消息传递函数![img](https://github.com/alibaba/euler/blob/master/doc/message-algo-1.svg)：表示源节点与目标节点所含有消息在连接边的传递过程
+- 消息汇聚函数![img](https://github.com/alibaba/euler/blob/master/doc/message-algo-2.svg)：表示目标节点如何处理汇聚所有源节点传递过来的消息
+- 消息更新函数![img](https://github.com/alibaba/euler/blob/master/doc/message-algo-3.svg)：表示目标节点如何更新自己所含有的消息
 
 可以通过Messsage Passing接口自定义一个Convolution函数。一个自定义的Convolution可以通过实现继承Conv的类，并完成表示消息汇聚函数的apply_edge，表示消息更新函数的apply_node，使用（或自定义）表示消息汇聚函数的scatter_op来组成。下面的代码为GCN Convlution的示例。
 
