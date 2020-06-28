@@ -2,8 +2,6 @@
 
 ### Euler目前仅支持Python2和TensorFlow 1.12
 
-### Euler的编译和启动依赖`libjvm.so`存在于`$LD_LIBRARY_PATH`中
-
 - 更新软件源缓存
 
 ```bash
