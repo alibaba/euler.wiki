@@ -27,7 +27,7 @@ Message Passing通过Euler2.0提供的一系列OP来构造各种各样的子图�
 Messsage Passing同样支持通过Euler2.0 OP自定义一个DataFlow。一个自定义的DataFlow可以通过实现继承UniqueDataFlow/NeighborDataFlow的类，并提供get_neighbor方法来完成。get_neighbor方法的输入为源节点，返回值为邻居节点以及与邻居节点对应的目标节点index。下面的代码为GCN Dataflow的示例。
 
 
-```
+```python
 import tensorflow as tf
 import tf_euler
 
@@ -80,7 +80,7 @@ Message Passing中的图卷积模块定义了信息在二部图上的消息传�
 
 可以通过Messsage Passing接口自定义一个Convolution函数。一个自定义的Convolution可以通过实现继承Conv的类，并完成表示消息汇聚函数的apply_edge，表示消息更新函数的apply_node，使用（或自定义）表示消息汇聚函数的scatter_op来组成。下面的代码为GCN Convlution的示例。
 
-```
+```python
 import tensorflow as tf
 
 from tf_euler.python.convolution import conv
@@ -161,7 +161,7 @@ class GCNConv(conv.Conv):
 
 Example：
 
-```
+```python
 import tensorflow as tf
 import tf_euler
 
