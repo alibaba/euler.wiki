@@ -17,7 +17,7 @@ Euler-2.0新增点和边的属性索引功能，支持根据某个属性对点�
 ## 索引构建
 
 Euler-2.0已经提供工具用来生成Euler可用的图数据和索引构建，可以参考如下命令
-```
+```bash
 cd Euler-2.0/euler/tools
 sh gen_partitioned_data.sh ../../tools/test_data/graph.json ../../tools/test_data/meta /tmp/euler/ shard_num
 ```
@@ -31,7 +31,7 @@ meta 是索引的meta文件，指明使用哪个属性来建立索引，索引�
 ## 索引文件meta格式
 
 
-```
+```json
 {
   "node":
   {
@@ -67,7 +67,7 @@ meta 是索引的meta文件，指明使用哪个属性来建立索引，索引�
 meta 文件采用json格式，node属性和edge属性分开。
 
 
-```
+```json
   "node":
   {
     "type" : "node_type:int32_t:uint64_t:hash_index",
