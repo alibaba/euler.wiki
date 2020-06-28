@@ -8,7 +8,7 @@ Euler支持带权异构属性图。在Euler中，一张图的基本元素是顶�
 ![image](https://github.com/alibaba/euler/blob/master/doc/data-prepare-1.png)
 
 Euler中的顶点以`uint64`标识，顶点类型、边类型，以及点边上的三种属性均采用字符串描述。对于例子中的图，我们需要将点边归类编号，得到一张Euler可以识别的图：
-![image](https://github.com/alibaba/euler/blob/master/doc/data-prepare-2.png)
+![image](https://github.com/alibaba/euler/blob/master/doc/data-prepare-2.jpeg)
 
 
 ## 图数据格式
