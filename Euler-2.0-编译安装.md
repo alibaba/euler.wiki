@@ -1,3 +1,15 @@
+本章的章节内容安排如下：
+* [安装依赖](#安装依赖)
+
+* [安装Euler](#安装Euler)
+
+  * [从PyPI安装](#从PyPI安装)
+
+  * [从源码安装](#从源码安装)
+
+* [多线程支持](#多线程支持)
+
+
 ## 安装依赖
 
 ### Euler目前仅支持Python2和TensorFlow 1.12
@@ -23,16 +35,26 @@ exportLD_LIBRARY_PATH=$HADOOP_HOME/lib/native:$LD_LIBRARY_PATH
 exportCLASSPATH=$($HADOOP_HOME/bin/hadoop classpath --glob):$CLASSPATH
 ```
 
-## 从PyPI安装
+## 安装Euler
+
+目前支持两种方式来安装安装Euler2.0:
+
+* 从PyPI安装
+
+* 从源码安装
+
+
+### 从PyPI安装
 
 ```bash
 apt-get install -y python python-pip
 pip install euler2_gl
 ```
 
-## 从源码安装
 
-### 安装编译前置依赖
+### 从源码安装
+
+* 安装编译前置依赖
 
 ```bash
 # 安装 python 以及 tensorflow
@@ -42,7 +64,7 @@ pip install tensorflow==1.12.0
 apt-get install -y ant autoconf build-essential cmake golang-go python-setuptools flex bison
 ```
 
-### 安装Euler
+* 安装Euler
 
 > 下载Euler-2.0源代码
 >
