@@ -1,3 +1,20 @@
+本章的章节安排如下：
+* [图数据模型](#图数据模型)
+
+* [图数据格式](#图数据格式)
+
+* [索引meta文件](#索引meta文件)
+
+* [图数据转化](#图数据转化)
+
+  * [使用build工具生成Euler二进制文件](#使用build工具生成Euler二进制文件)
+
+  * [使用python工具生成Euler二进制文件](#使用python工具生成Euler二进制文件)
+
+  * [分布式Euler数据的build方法](#分布式Euler数据的build方法)
+
+
+
 用户需要将自有数据需要转换成Euler-2.0的json数据格式，索引如果不需要可以不用准备。准备好数据之后，使用Euler-2.0提供的数据转换工具，将明文数据转换成二进制数据使用，用于在启动图引擎时快速加载图数据。
 
 ## 图数据模型
@@ -96,11 +113,13 @@ Euler中的顶点以`uint64`标识，顶点类型、边类型，以及点边上�
 
 ## 索引meta文件
 
-参考点和边属性索引
+[参考点和边属性索引](https://github.com/alibaba/euler/wiki/Euler-2.0-%E7%82%B9%E5%92%8C%E8%BE%B9%E7%9A%84%E5%B1%9E%E6%80%A7%E7%B4%A2%E5%BC%95)
 
 
 
-## 使用build工具生成Euler二进制文件
+## 图数据转化
+
+### 使用build工具生成Euler二进制文件
 
 使用项目根目录下的 euler/tools/gen_partitioned_data.sh 可以将上述的JSON文件转化为Euler加载所需要的二进制文件。使用方法为：
 
@@ -115,7 +134,7 @@ Euler中的顶点以`uint64`标识，顶点类型、边类型，以及点边上�
 
 
 
-## 使用python工具生成Euler二进制文件
+### 使用python工具生成Euler二进制文件
 
 使用euler python库中的EulerGenerator工具，可以通过python脚本命令将JSON文件转化为Euler加载所需要的二进制文件。使用方法为：
 
@@ -136,7 +155,7 @@ g.do()
 
 
 
-## 分布式Euler数据的build方法
+### 分布式Euler数据的build方法
 
 当数据量很大当时候，图数据的JSON文件需要进行切分，切分的原则是：边和其源节点（src节点）在同一个JSON文件中。假设JSON分片数目为partition_num=p，euler server分片数目为shard_num=s，那么依次执行
 
