@@ -14,7 +14,7 @@ Note:
 
 ## Euler2.0 无属性图数据生成
 
-这里我们以无属性图Cora为例，介绍如何生成Euler2.0所能加载的无属性图数据。需要主要的是Cora数据本身每个节点是带有属性的，为了适配无属性图，在一章默认不考虑Cora中的节点属性，这样一来便可将Cora看成是无属性图数据。
+这里我们以无属性图Cora为例，介绍如何生成Euler2.0所能加载的无属性图数据。需要注意的是Cora数据本身每个节点是带有属性的，为了适配无属性图，在一章默认不考虑Cora中的节点属性，这样一来便可将Cora看成是无属性图数据。
 
 关于Euler2.0的图数据建模与生成的详细介绍见[这里](https://github.com/alibaba/euler/wiki/Euler-2.0-%E6%95%B0%E6%8D%AE%E5%87%86%E5%A4%87)。
 
@@ -99,8 +99,8 @@ def convert2euler(self, convert_dir, out_dir):
 ```python
 import tf_euler
 #加载图数据
-cora = tf_euler.dataset.get_dataset('cora_noattr')
-cora.load_graph()
+euler_graph = tf_euler.dataset.get_dataset('cora')
+euler_graph.load_graph()
 
 
 
@@ -251,13 +251,13 @@ class GNN(BaseGNNNet):
 
 - conv：使用的卷积方法名称，参考message passing接口中的convolution
 - flow：使用的子图抽样方法名称，参考message passing接口中的dataflow
-- dims：一个列表，元素个数为[卷积层数+1],表示图卷积中每一个convolution的输出embedding维度和最后一个全链接层输出embedding的维度
+- dims：一个列表，元素个数为[卷积层数+1],表示图卷积中每一个convolution的输出embedding维度和最后一个全连接层输出embedding的维度
 - fanouts：一个列表，对graphsage类算法有效，元素个数为[卷积层数]，表示每层子图采样中邻居采样的个数
 - metapath：一个列表，元素个数为[卷积层数]，表示每层子图采样的采样边类型
 - feature_idx：一个列表，表示H0层使用的dense feature名字集合
 - feature_dim：一个列表，表示H0层使用的dense feature的维度，和feature_idx一一对应
 - node_max_id：最大节点的id
-- embedding_dim：ho层node id对应的embedding维度
+- embedding_dim：h0层node id对应的embedding维度
 - add_self_loops：表示是否在子图采样的过程中添加自环
 
 该示例中to_x函数定义了，H0层node的embedding为node id 的embedding
@@ -317,7 +317,7 @@ class SupervisedGraphSage(SuperviseModel):
 #### 加载图数据
 
 ```python
-euler_graph = tf_euler.dataset.get_dataset('cora_noattr')
+euler_graph = tf_euler.dataset.get_dataset('cora')
 euler_graph.load_graph()
 ```
 
