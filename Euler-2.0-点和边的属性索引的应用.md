@@ -1,3 +1,11 @@
+本章的章节安排如下：
+- [创建索引meta文件](https://github.com/alibaba/euler/wiki/Euler-2.0-%E7%82%B9%E5%92%8C%E8%BE%B9%E7%9A%84%E5%B1%9E%E6%80%A7%E7%B4%A2%E5%BC%95%E7%9A%84%E5%BA%94%E7%94%A8#%E5%88%9B%E5%BB%BA%E7%B4%A2%E5%BC%95meta%E6%96%87%E4%BB%B6)
+- [Euler2.0图数据生成](https://github.com/alibaba/euler/wiki/Euler-2.0-%E7%82%B9%E5%92%8C%E8%BE%B9%E7%9A%84%E5%B1%9E%E6%80%A7%E7%B4%A2%E5%BC%95%E7%9A%84%E5%BA%94%E7%94%A8#euler-20-%E5%9B%BE%E6%95%B0%E6%8D%AE%E7%94%9F%E6%88%90)
+- [使用索引](https://github.com/alibaba/euler/wiki/Euler-2.0-%E7%82%B9%E5%92%8C%E8%BE%B9%E7%9A%84%E5%B1%9E%E6%80%A7%E7%B4%A2%E5%BC%95%E7%9A%84%E5%BA%94%E7%94%A8#%E4%BD%BF%E7%94%A8%E7%B4%A2%E5%BC%95)
+  - [全局节点采样](https://github.com/alibaba/euler/wiki/Euler-2.0-%E7%82%B9%E5%92%8C%E8%BE%B9%E7%9A%84%E5%B1%9E%E6%80%A7%E7%B4%A2%E5%BC%95%E7%9A%84%E5%BA%94%E7%94%A8#%E5%85%A8%E5%B1%80%E8%8A%82%E7%82%B9%E9%87%87%E6%A0%B7)
+  - [邻居节点采样](https://github.com/alibaba/euler/wiki/Euler-2.0-%E7%82%B9%E5%92%8C%E8%BE%B9%E7%9A%84%E5%B1%9E%E6%80%A7%E7%B4%A2%E5%BC%95%E7%9A%84%E5%BA%94%E7%94%A8#%E9%82%BB%E5%B1%85%E8%8A%82%E7%82%B9%E9%87%87%E6%A0%B7)
+
+
 在本章，我们将在Euler2.0是如何应用点和边的属性索引。
 
 Euler2.0 提供了对于点和边的属性进行索引的功能(详见[这里](https://github.com/alibaba/euler/wiki/Euler-2.0-%E7%82%B9%E5%92%8C%E8%BE%B9%E7%9A%84%E5%B1%9E%E6%80%A7%E7%B4%A2%E5%BC%95))，用户在节点或边进行采样的时候可以通过该功能按照属性对于相应的节点和边进行过滤，以此来满足用户的个性化需求。
