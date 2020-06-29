@@ -1,3 +1,16 @@
+本章的章节安排如下：
+
+- [数据准备](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%A4%A7%E8%A7%84%E6%A8%A1%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E6%95%B0%E6%8D%AE%E5%87%86%E5%A4%87)
+
+  - [Euler2.0 大规模图数据生成](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%A4%A7%E8%A7%84%E6%A8%A1%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#euler20-%E5%A4%A7%E8%A7%84%E6%A8%A1%E5%9B%BE%E6%95%B0%E6%8D%AE%E7%94%9F%E6%88%90)
+  - [Euler2.0 大规模图数据加载](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%A4%A7%E8%A7%84%E6%A8%A1%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#euler20-%E5%A4%A7%E8%A7%84%E6%A8%A1%E5%9B%BE%E6%95%B0%E6%8D%AE%E5%8A%A0%E8%BD%BD)
+
+- [模型实现](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%A4%A7%E8%A7%84%E6%A8%A1%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E6%A8%A1%E5%9E%8B%E5%AE%9E%E7%8E%B0)
+- [模型训练](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%A4%A7%E8%A7%84%E6%A8%A1%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83)
+
+  - [加载图数据](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%A4%A7%E8%A7%84%E6%A8%A1%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%8A%A0%E8%BD%BD%E5%9B%BE%E6%95%B0%E6%8D%AE)
+  - [创建模型并训练](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%A4%A7%E8%A7%84%E6%A8%A1%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%88%9B%E5%BB%BA%E6%A8%A1%E5%9E%8B%E5%B9%B6%E8%AE%AD%E7%BB%83)
+
 在本章，我们将介绍euler2.0是如何在大规模图上应用。
 
 在现实应用，尤其是工业级应用中，所面临的图是十分巨大的，比如在淘宝的应用场景中，往往有数亿个节点和数十亿条边。在这样一个规模的图下，单机的训练图神经网络是不可行的。如何处理大规模图数据是图神经网络能够真正落地的关键之一。
