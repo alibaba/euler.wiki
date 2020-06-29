@@ -1,3 +1,21 @@
+本章的章节安排如下：
+
+- [数据准备](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E6%9C%89%E5%B1%9E%E6%80%A7%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E6%95%B0%E6%8D%AE%E5%87%86%E5%A4%87)
+
+  - [Euler2.0 有属性图数据生成](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E6%9C%89%E5%B1%9E%E6%80%A7%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#euler20-%E6%9C%89%E5%B1%9E%E6%80%A7%E5%9B%BE%E6%95%B0%E6%8D%AE%E7%94%9F%E6%88%90)
+  - [Euler2.0 有属性图数据加载](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E6%9C%89%E5%B1%9E%E6%80%A7%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#euler20-%E6%9C%89%E5%B1%9E%E6%80%A7%E5%9B%BE%E6%95%B0%E6%8D%AE%E5%8A%A0%E8%BD%BD)
+
+- [模型实现](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E6%9C%89%E5%B1%9E%E6%80%A7%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E6%A8%A1%E5%9E%8B%E5%AE%9E%E7%8E%B0)
+
+  - [实现GNN Encoder](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E6%9C%89%E5%B1%9E%E6%80%A7%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%AE%9E%E7%8E%B0gnn-encoder)
+  - [实现GNN模型](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E6%9C%89%E5%B1%9E%E6%80%A7%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%AE%9E%E7%8E%B0gnn%E6%A8%A1%E5%9E%8B)
+
+- [模型训练](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E6%9C%89%E5%B1%9E%E6%80%A7%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83)
+
+  - [加载图数据](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E6%9C%89%E5%B1%9E%E6%80%A7%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%8A%A0%E8%BD%BD%E5%9B%BE%E6%95%B0%E6%8D%AE)
+  - [创建GraphSAGE模型](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E6%9C%89%E5%B1%9E%E6%80%A7%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%88%9B%E5%BB%BAgraphsage%E6%A8%A1%E5%9E%8B)
+  - [利用NodeEstimator训练模型](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E6%9C%89%E5%B1%9E%E6%80%A7%E5%9B%BE%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%88%A9%E7%94%A8nodeestimator%E8%AE%AD%E7%BB%83%E6%A8%A1%E5%9E%8B)
+
 在本章，我们将介绍euler2.0是如何在有属性图上应用。
 
 有属性图一般指的是，在一张图当中除了有节点和节点之间的连边以外，每一个节点还有对应的属性特征。现实世界中，有很多图都是有属性的图，比如在论文与论文之间的应用关系网络中，每个节点(即论文)都带有表示论文内容的属性特征。如何刻画网络的拓扑结构以及节点的属性特征是图神经网络研究的一个重要方向。
