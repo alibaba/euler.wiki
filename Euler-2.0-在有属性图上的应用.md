@@ -95,8 +95,8 @@ def convert2euler(self, convert_dir, out_dir):
 ```python
 import tf_euler
 #加载图数据
-cora = tf_euler.dataset.get_dataset('cora')
-cora.load_graph()
+euler_graph = tf_euler.dataset.get_dataset('cora')
+euler_graph.load_graph()
 
 
 
@@ -241,7 +241,7 @@ class GNN(BaseGNNNet):
 
 - conv：使用的卷积方法名称，参考message passing接口中的convolution
 - flow：使用的子图抽样方法名称，参考message passing接口中的dataflow
-- dims：一个列表，元素个数为[卷积层数+1],表示图卷积中每一个convolution的输出embedding维度和最后一个全链接层输出embedding的维度
+- dims：一个列表，元素个数为[卷积层数+1],表示图卷积中每一个convolution的输出embedding维度和最后一个全连接层输出embedding的维度
 - fanouts：一个列表，对graphsage类算法有效，元素个数为[卷积层数]，表示每层子图采样中邻居采样的个数
 - metapath：一个列表，元素个数为[卷积层数]，表示每层子图采样的采样边类型
 - feature_idx：一个列表，表示H0层使用的dense feature名字集合
