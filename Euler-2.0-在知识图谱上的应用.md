@@ -1,3 +1,21 @@
+本章的章节安排如下：
+
+- [数据准备](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E6%95%B0%E6%8D%AE%E5%87%86%E5%A4%87)
+
+  - [Euler2.0 知识图谱数据生成](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#euler20-%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E6%95%B0%E6%8D%AE%E7%94%9F%E6%88%90)
+  - [Euler2.0 知识图谱数据加载](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#euler20-%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E6%95%B0%E6%8D%AE%E5%8A%A0%E8%BD%BD)
+
+- [模型实现](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E6%A8%A1%E5%9E%8B%E5%AE%9E%E7%8E%B0)
+
+  - [基类TransX](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%9F%BA%E7%B1%BBtransx)
+  - [继承基类，实现TransE](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E7%BB%A7%E6%89%BF%E5%9F%BA%E7%B1%BB%E5%AE%9E%E7%8E%B0transe)
+
+- [模型训练](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83)
+
+  - [加载图数据](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%8A%A0%E8%BD%BD%E5%9B%BE%E6%95%B0%E6%8D%AE)
+  - [创建TransE模型](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%88%9B%E5%BB%BAtranse%E6%A8%A1%E5%9E%8B)
+  - [利用EdgeEstimator训练模型](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%88%A9%E7%94%A8edgeestimator%E8%AE%AD%E7%BB%83%E6%A8%A1%E5%9E%8B)
+
 在本章，我们将介绍euler2.0是如何在知识图谱上应用。
 
 知识图谱是一类特殊的图数据，带有一定的语义，并且可复用于多个场景的。其是对人类知识的一种结构化的友好表示。在知识图谱中，往往使用三元组(head, relation, tail)来表示知识，其中head和tail都是实体用节点表示，relation表示关系用边表示，比如(清华大学, 坐落于, 北京)。知识图谱表示了实体之间复杂的语义关系，利用知识图谱可以帮助人们进行事物的理解和推理，比如在推荐系统中，除了建模用户与商品之间的交互以外，可以利用电商知识图谱来丰富商品的语义，挖掘潜在的商品关系等，来辅助对用户行为进行预测。
