@@ -1,3 +1,21 @@
+本章的章节安排如下：
+
+- [数据准备](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%9B%BE%E5%88%86%E7%B1%BB%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E6%95%B0%E6%8D%AE%E5%87%86%E5%A4%87)
+
+  - [Euler2.0 多图数据生成](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%9B%BE%E5%88%86%E7%B1%BB%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#euler20-%E5%A4%9A%E5%9B%BE%E6%95%B0%E6%8D%AE%E7%94%9F%E6%88%90)
+  - [Euler2.0 多图数据加载](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%9B%BE%E5%88%86%E7%B1%BB%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#euler20-%E5%A4%9A%E5%9B%BE%E6%95%B0%E6%8D%AE%E5%8A%A0%E8%BD%BD)
+
+- [模型实现](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%9B%BE%E5%88%86%E7%B1%BB%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E6%A8%A1%E5%9E%8B%E5%AE%9E%E7%8E%B0)
+
+  - [实现GNN Encoder](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%9B%BE%E5%88%86%E7%B1%BB%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%AE%9E%E7%8E%B0gnn-encoder)
+  - [实现GNN模型](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%9B%BE%E5%88%86%E7%B1%BB%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%AE%9E%E7%8E%B0gnn%E6%A8%A1%E5%9E%8B)
+
+- [模型训练](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%9B%BE%E5%88%86%E7%B1%BB%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83)
+
+  - [加载图数据](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%9B%BE%E5%88%86%E7%B1%BB%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%8A%A0%E8%BD%BD%E5%9B%BE%E6%95%B0%E6%8D%AE)
+  - [创建GatedGraph模型](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%9B%BE%E5%88%86%E7%B1%BB%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%88%9B%E5%BB%BAgatedgraph%E6%A8%A1%E5%9E%8B)
+  - [利用GraphEstimator训练模型](https://github.com/alibaba/euler/wiki/Euler-2.0-%E5%9C%A8%E5%9B%BE%E5%88%86%E7%B1%BB%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8#%E5%88%A9%E7%94%A8graphestimator%E8%AE%AD%E7%BB%83%E6%A8%A1%E5%9E%8B)
+
 在本章，我们将介绍euler2.0是如何在图分类任务上应用。
 
 图分类相比于之前的节点分类(比如前文的在有/无属性图、异质图上的应用)而言区别是，图分类研究的对象是每一张图，节点分类研究的对象是每一个节点。在图分类中，需要对每一张图学习出一个embedding向量，然后根据图的embedding来预测该图所对应的类别。因此，每一个batch中，处理的是多张图，而不是多个节点。图分类中所研究的图往往比较小，比如化合物网络，每一个图表示一个化合物中所包含的原子与原子之间的化学键关系。通过对于化合物网络的表示学习，可以刻画出该化合物本身的性质，获得的表示学习向量往往可以被用来预测该化合物对于某种疾病的治疗是否产生正向作用等
