@@ -2,7 +2,7 @@
 
 图分类相比于之前的节点分类(比如前文的在有/无属性图、异质图上的应用)而言区别是，图分类研究的对象是每一张图，节点分类研究的对象是每一个节点。在图分类中，需要对每一张图学习出一个embedding向量，然后根据图的embedding来预测该图所对应的类别。因此，每一个batch中，处理的是多张图，而不是多个节点。图分类中所研究的图往往比较小，比如化合物网络，每一个图表示一个化合物中所包含的原子与原子之间的化学键关系。通过对于化合物网络的表示学习，可以刻画出该化合物本身的性质，获得的表示学习向量往往可以被用来预测该化合物对于某种疾病的治疗是否产生正向作用等
 
-本章以图分类模型[GatedGraph](https://arxiv.org/pdf/1511.05493.pdf)，多图数据集[MUTAG]()为例，介绍如何利用Euler2.0构建图神经网络来解决图分类问题，完整的代码见[这里](https://github.com/alibaba/euler/blob/master/examples/gated_graph)。
+本章以图分类模型[GatedGraph](https://arxiv.org/pdf/1511.05493.pdf)，多图数据集MUTAG为例，介绍如何利用Euler2.0构建图神经网络来解决图分类问题，完整的代码见[这里](https://github.com/alibaba/euler/blob/master/examples/gated_graph)。
 
 Note:
 
@@ -120,8 +120,8 @@ def convert2euler(self, convert_dir, out_dir):
 ```python
 import tf_euler
 #加载图数据
-cora = tf_euler.dataset.get_dataset('mutag')
-cora.load_graph()
+euler_graph = tf_euler.dataset.get_dataset('mutag')
+euler_graph.load_graph()
 
 
 
@@ -271,8 +271,8 @@ class GNN(BaseGNNNet):
 - dims：一个列表，元素个数为[卷积层数+1],表示图卷积中每一个convolution的输出embedding维度和最后一个全链接层输出embedding的维度
 - fanouts：一个列表，对graphsage类算法有效，元素个数为[卷积层数]，表示每层子图采样中邻居采样的个数
 - metapath：一个列表，元素个数为[卷积层数]，表示每层子图采样的采样边类型
-- feature_idx：一个列表，表示H0层使用的dense feature名字集合
-- feature_dim：一个列表，表示H0层使用的dense feature的维度，和feature_idx一一对应
+- feature_idx：一个列表，表示H0层使用的sparse feature名字集合
+- feature_max_id：一个列表，表示H0层使用的sparse feature的最大值，和feature_idx一一对应
 - add_self_loops：表示是否在子图采样的过程中添加自环
 
 该示例中to_x函数定义了，H0层node的embedding为节点 sparse 特征的 embedding。
