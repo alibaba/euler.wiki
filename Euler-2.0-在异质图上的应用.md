@@ -120,8 +120,8 @@ def convert2euler(self, convert_dir, out_dir):
 ```python
 import tf_euler
 #加载图数据
-cora = tf_euler.dataset.get_dataset('wn18')
-cora.load_graph()
+euler_graph = tf_euler.dataset.get_dataset('wn18')
+euler_graph.load_graph()
 
 
 
