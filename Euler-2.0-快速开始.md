@@ -34,7 +34,7 @@ euler_graph.load_graph()
 
 > python run_graphsage.py --run_mode evaluate
 
-## embedding导出
+## Embedding导出
 
 首先运行
 
