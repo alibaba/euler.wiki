@@ -1,6 +1,13 @@
+本章的章节内容安排如下：
+- [MessagePassing范式的计算流程](#MessagePassing范式的计算流程)
+- [Dataflow子图抽样](#Dataflow子图抽样)
+- [Convolution图卷积](#Convolution图卷积)
+- [自定义模型](#自定义模型)
+
+
 Euler2.0对GNN类的算法模型进行了Message Passing范式的抽象，将一个GNN类的算法模型定义为子图抽样模块，图卷积模块，以及可选的池化模块的组合。Message Passing范式能够提高高稀疏不规则数据的计算效率，同时更利于算法模型的创新或组合。
 
-## Message Passing 范式的计算流程
+## MessagePassing范式的计算流程
 
 图神经网络的模型，可以看作消息传递的过程，每一个节点会发出它自己所含有的消息，也会接受其他节点传来的消息。然后将得到的所有信息做聚合，计算节点新的表示。
 
@@ -8,7 +15,7 @@ Euler2.0对GNN类的算法模型进行了Message Passing范式的抽象，将一
 
 ![image](https://github.com/alibaba/euler/blob/master/doc/messagepassing-1.png)
 
-## Dataflow 子图抽样
+## Dataflow子图抽样
 
 Message Passing通过Euler2.0提供的一系列OP来构造各种各样的子图抽样方式，来生成一组表示从源节点到目标节点信息汇聚的二部图。目前，Message Passing提供的子图生成方式包括：
 
@@ -67,7 +74,7 @@ class GCNDataFlow(UniqueDataFlow):
         return neighbors, neighbor_src
 ```
 
-## Convolution 图卷积
+## Convolution图卷积
 
 Message Passing中的图卷积模块定义了信息在二部图上的消息传递汇聚方式。convolution函数在Message Passing范式下的过程和公式如下所示：
 ![image](https://github.com/alibaba/euler/blob/master/doc/messagepassing-2.png)
