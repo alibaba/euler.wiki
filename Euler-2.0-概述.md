@@ -1,3 +1,16 @@
+本章的章节安排如下：
+- [新增功能](#新增功能)
+  - [GQL图查询语言](https://github.com/alibaba/euler/wiki/Euler-2.0-GQL%E6%9F%A5%E8%AF%A2%E6%8E%A5%E5%8F%A3)
+  - [点和边的属性索引](https://github.com/alibaba/euler/wiki/Euler-2.0-%E7%82%B9%E5%92%8C%E8%BE%B9%E7%9A%84%E5%B1%9E%E6%80%A7%E7%B4%A2%E5%BC%95)
+  - [Message passing接口](https://github.com/alibaba/euler/wiki/Euler-2.0-Message-Passing%E6%8E%A5%E5%8F%A3)
+  - [Model Examples](https://github.com/alibaba/euler/wiki/Euler-2.0-Model-Examples)
+- [概览](#概览)
+- [系统介绍](#系统介绍)
+  - [分布式图引擎](#分布式图引擎)
+  - [GQL执行层](#GQL执行层)
+  - [Message Passing接口层](#MessagePassing接口层)
+  - [算法层](#算法层)
+
 ## 新增功能
 
 - [GQL图查询语言](https://github.com/alibaba/euler/wiki/Euler-2.0-GQL%E6%9F%A5%E8%AF%A2%E6%8E%A5%E5%8F%A3)
@@ -38,7 +51,7 @@ Euler-2.0是大规模分布式的图学习框架，配合TensorFlow或者阿里�
 GQL是对图查询的高级抽象，由十几种基础图查询操作组成。GQL执行层对GQL查询语句进行词法分析后，编译为由基础算子组成的DAG执行图。在DAG图上会进行重复算子去重，公共子表达式消除等编译优化操作以提高执行效率。DAG执行引擎会运行在client进程和server进程中，单机模式下只有client进程，此时client进程中存储了图数据，所有的算子都可以在client端执行；分布式模式下只有server进程中存储图数据，client进程运行DAG中不访问图数据的算子，其余算子通过RPC发送到远端的server进程中执行。
 Euler-2.0单机/分布式模式对于DAG执行引擎透明。在单机模式下，GQL会被编译为DAG，并进行相关的DAG优化操作；在分布式模式下，DAG中的需要访问图数据的算子会被进一步处理，它们将被拆分为多个远端执行的子DAG，并将其返回的结果合并。
 
-### Message Passing接口层
+### MessagePassing接口层
 
 Euler-2.0对GNN类的算法模型进行了Message Passing建模范式的抽象，将一个GNN类的算法模型定义为子图抽样模块，图卷积模块，以及可选的池化模块的组合。其中子图抽样模块提供了在全部大图中采样一部分结点做运算，而不是在全图运算的能力；图卷积模块将卷积的过程抽象成消息传递的过程，每一个节点会发出它自己所含有的消息，也会接受其他节点传来的消息，然后节点将得到的所有信息做聚合，计算节点新的表示。目前支持8种子图抽样算法和10+的图卷积算法，用户可以将不同的子图抽样和图卷积进行组合，对业务效果做到定制化的提升。Message Passing建模范式能够提高高稀疏不规则数据的计算效率，同时更利于算法模型的创新或组合。在这样的抽象下，只需要重写几个函数就可以实现一个改进的图神经网络算法，极大的提高了算法的开发效率，缩短开发时间。
 
