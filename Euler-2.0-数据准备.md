@@ -152,25 +152,3 @@ g = EulerGenerator(convert_dir,
 # 开始转换
 g.do()
 ```
-
-
-
-### 分布式Euler数据的build方法
-
-当数据量很大当时候，图数据的JSON文件需要进行切分，切分的原则是：边和其源节点（src节点）在同一个JSON文件中。假设JSON分片数目为partition_num=p，euler server分片数目为shard_num=s，那么依次执行
-
-> sh gen_partitioned_data.sh graph.json_0 index_meta output_dir s 0
->
-> sh gen_partitioned_data.sh graph.json_1 index_meta output_dir s 1
->
-> ...
->
-> sh gen_partitioned_data.sh graph.json_(p-1)index_meta output_dir s (p-1)
-
-其中：
-
-- graph.json_[index]：为各个切分过的euler json文件名
-- index_meta：全局公用的meta索引文件名，每次执行时包保持索引文件相同
-- output_dir：Euler二进制文件输出目录，每次执行后，转换工具会把转换的结果分别保存在同一个目录中，所以每次执行的时候要保持这个参数相同。
-- shard_num(s)：euler 二进制转换完成后的分片个数，每次执行的时候保持一致。
-- partition_num(p)：euler JSON文件的分片个数，每次执行的时候要根据实际的分片修改这个参数。
