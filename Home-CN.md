@@ -1,4 +1,4 @@
-[English version](https://github.com/alibaba/euler/wiki/HOME)
+[English version](https://github.com/alibaba/euler/wiki/HOME-1.0)
 
 # 概述
 

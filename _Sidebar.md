@@ -1,41 +1,43 @@
-[Home](Home)
+[概述](Euler-2.0-Home)
 
-## Tutorials
+## Euler-2.0 新增功能
 
-[Installation](Installation)
+[GQL图查询语言](Euler-2.0-GQL查询接口)
 
-[Getting started](Getting-Started)
+[点和边的属性索引](Euler-2.0-点和边的属性索引)
 
-[Preparing the data](Preparing-Data)
+[Message passing接口](Euler-2.0-Message-Passing接口)
 
-[User manual](User-Manual)
+[Model Examples](Euler-2.0-Model-Examples)
 
-## Advanced Usage
+# 基础教程
 
-[Writing a model](Writing-Model)
+[编译安装](Euler-2.0-编译安装)
 
-[Distributed training](Distributed-Training)
+[数据准备](Euler-2.0-数据准备)
 
-## Programming Interfaces
+[快速开始](Euler-2.0-快速开始)
 
-[Euler OP (based on TensorFlow)](Euler-OP-En)
+# 进阶教程
 
-[Euler Model Zoo (based on TensorFlow)](Euler-Model-En)
+[总览](Euler-2.0-进阶教程总览)
 
-[Euler C++ API](CPP-API)
+[在无属性图上的应用](Euler-2.0-在无属性图上的应用)
 
-## Model Introduction
+[在有属性图上的应用](Euler-2.0-在有属性图上的应用)
 
-[LsHNE](LsHNE)
+[在异质图上的应用](Euler-2.0-在异质图上的应用)
 
-[LasGNN](LasGNN)
+[在知识图谱上的应用](Euler-2.0-在知识图谱上的应用)
 
-[ScalableGCN](ScalableGCN)
+[在图分类上的应用](Euler-2.0-在图分类上的应用)
 
-[Paper list](Paper-List)
+[在大规模图上的应用](Euler-2.0-在大规模图上的应用)
 
-## Evaluation
+[点和边的属性索引的应用](Euler-2.0-点和边的属性索引的应用)
 
-[Effectiveness](Effectiveness)
+# 详细接口
 
-[Efficiency](Efficiency)
+[Euler-2.0 OP](Euler-2.0-Euler-OP接口)
+
+[Euler-2.0 C++ API](Euler-2.0-cpp接口)
