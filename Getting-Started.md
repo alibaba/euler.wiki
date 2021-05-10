@@ -16,7 +16,7 @@ We need to set the graph data format that the Euler engine can read. Here we use
 
 ```bash
 apt-get update && apt-get install -y curl
-curl -k -O https://raw.githubusercontent.com/alibaba/euler/master/examples/ppi_data.py
+curl -k -O https://raw.githubusercontent.com/alibaba/euler/1.0/examples/ppi_data.py
 pip install networkx==1.11 sklearn
 python ppi_data.py
 ```
